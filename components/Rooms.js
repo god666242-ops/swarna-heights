@@ -9,8 +9,8 @@ export default function Rooms({ rooms, widget }) {
   const [src, alt, pos] = room.imgs[i];
   const pick = (n) => { setR(n); setI(0); };
   return (
-    <div className="mt-14 grid gap-10 md:grid-cols-[1fr_2.2fr] md:gap-16">
-      <div role="tablist" aria-label="Room types" className="flex gap-3 overflow-x-auto md:flex-col md:gap-0 md:border-t md:border-inkd/15">
+    <div className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] md:gap-16">
+      <div role="tablist" aria-label="Room types" className="flex min-w-0 gap-3 overflow-x-auto md:flex-col md:gap-0 md:border-t md:border-inkd/15">
         {rooms.map((x, n) => (
           <button key={x.name} role="tab" aria-selected={r === n} onClick={() => pick(n)} className={"group flex shrink-0 items-baseline gap-4 border-b border-inkd/15 py-5 text-left transition md:py-7 " + (r === n ? "text-inkd" : "text-inkd/45 hover:text-inkd")}>
             <span className="font-fd text-lg italic text-rose">{String(n + 1).padStart(2, "0")}</span>
@@ -19,7 +19,7 @@ export default function Rooms({ rooms, widget }) {
           </button>
         ))}
       </div>
-      <div>
+      <div className="min-w-0">
         <Photo key={src} src={src} alt={alt} pos={pos} sizes="(min-width: 900px) 62vw, 100vw" className="aspect-[4/3] w-full animate-rise md:aspect-[16/10]" />
         <div className="mt-3 flex gap-3 overflow-x-auto">
           {room.imgs.map(([s, a, p], n) => (
